@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Thi Thực Vật Dược – HK2 2025-2026 – K80 – Đề 2</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green-dark: #1b4332; --green-mid: #2d6a4f; --green-light: #40916c;
+  --green-pale: #d8f3dc; --gold: #e9c46a; --gold-dark: #c9a227;
+  --red: #e63946; --blue: #1d6fa4; --bg: #f0f7f2; --card: #ffffff;
+  --text: #1a2e1a; --muted: #5a7a5a; --border: #c8dfc8;
+  --shadow: 0 2px 12px rgba(27,67,50,0.10); --radius: 12px;
+}
+body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+.header { background: linear-gradient(135deg, #1b4332 0%, #40916c 60%, #74c69d 100%); color: #fff; padding: 20px 16px 16px; text-align: center; }
+.header-badge { display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); border-radius: 20px; font-size: 11px; padding: 3px 14px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.header h1 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+.header-meta { font-size: 12px; opacity: 0.85; }
+.de-badge { display: inline-block; background: var(--gold); color: #333; font-size: 12px; font-weight: 800; border-radius: 12px; padding: 2px 12px; margin-top: 6px; }
+
+.topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 16px; position: sticky; top: 0; z-index: 200; box-shadow: var(--shadow); }
+.topbar-inner { max-width: 800px; margin: 0 auto; }
+.timer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.timer-block { display: flex; align-items: center; gap: 8px; }
+.timer-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+.timer-display { font-size: 24px; font-weight: 900; color: var(--green-dark); font-family: 'Courier New', monospace; background: var(--green-pale); padding: 4px 14px; border-radius: 8px; border: 2px solid var(--border); }
+.timer-display.warning { color: #c9a227; background: #fff8e1; border-color: #e9c46a; }
+.timer-display.danger { color: var(--red); background: #fdecea; border-color: var(--red); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+.stat-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font-size: 12px; font-weight: 700; color: var(--green-dark); background: var(--bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 4px 11px; }
+.chip.done { color: var(--blue); border-color: var(--blue); background: #e8f4fd; }
+.chip.correct { color: #2dc653; border-color: #2dc653; background: #d4edda; }
+.chip.wrong { color: var(--red); border-color: var(--red); background: #f8d7da; }
+
+.progress-bar-outer { background: var(--green-pale); border-radius: 6px; height: 6px; overflow: hidden; margin-bottom: 8px; }
+.progress-bar-inner { height: 100%; background: linear-gradient(90deg, var(--green-mid), #74c69d); border-radius: 6px; transition: width 0.4s; }
+
+.ctrl-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.ctrl-btn { padding: 6px 13px; border-radius: 16px; border: 1.5px solid var(--border); background: var(--bg); font-size: 12px; font-weight: 600; color: var(--green-dark); cursor: pointer; transition: all 0.15s; }
+.ctrl-btn:hover { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+.ctrl-btn.primary { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+.ctrl-btn.danger-btn { border-color: var(--red); color: var(--red); }
+.ctrl-btn.danger-btn:hover { background: var(--red); color: #fff; }
+.ctrl-btn.gold { background: var(--gold-dark); color: #fff; border-color: var(--gold-dark); }
+
+.section-filter { display: flex; gap: 5px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; background: var(--card); border-bottom: 1px solid var(--border); }
+.section-filter::-webkit-scrollbar { display: none; }
+.sflt { flex-shrink: 0; padding: 4px 12px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff; font-size: 11px; color: var(--green-mid); cursor: pointer; font-weight: 700; transition: all 0.15s; white-space: nowrap; }
+.sflt.active { background: var(--green-mid); color: #fff; border-color: var(--green-mid); }
+
+.main { padding: 14px 16px; max-width: 800px; margin: 0 auto; }
+
+.sec-heading { display: flex; align-items: center; gap: 10px; padding: 14px 0 8px; border-top: 2px solid var(--border); margin-top: 6px; }
+.sec-heading:first-child { border-top: none; margin-top: 0; }
+.sec-icon { font-size: 20px; }
+.sec-title { font-size: 13px; font-weight: 800; color: var(--green-dark); text-transform: uppercase; letter-spacing: 0.8px; }
+.sec-badge { margin-left: auto; background: var(--green-pale); color: var(--green-dark); border-radius: 10px; padding: 2px 9px; font-size: 11px; font-weight: 700; }
+
+.q-card { background: var(--card); border-radius: var(--radius); border: 1.5px solid var(--border); margin-bottom: 12px; box-shadow: var(--shadow); overflow: hidden; transition: box-shadow 0.2s; }
+.q-card:hover { box-shadow: 0 4px 18px rgba(27,67,50,0.13); }
+.q-card.answered-correct { border-color: #2dc653; }
+.q-card.answered-wrong { border-color: var(--red); }
+.q-card.hidden { display: none; }
+.q-card.flagged { border-color: var(--gold-dark); }
+
+.q-header { display: flex; align-items: center; gap: 8px; padding: 9px 13px 7px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.q-num { width: 26px; height: 26px; border-radius: 50%; background: var(--green-mid); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.q-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; text-transform: uppercase; }
+.tag.easy { background: #d4edda; color: #155724; }
+.tag.medium { background: #fff3cd; color: #856404; }
+.tag.hard { background: #f8d7da; color: #721c24; }
+.tag.topic { background: var(--green-pale); color: var(--green-dark); }
+.flag-btn { background: none; border: none; cursor: pointer; font-size: 16px; padding: 2px 4px; opacity: 0.4; transition: opacity 0.2s; }
+.flag-btn.flagged { opacity: 1; }
+
+.q-body { padding: 13px 15px; }
+.q-text { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 11px; line-height: 1.65; }
+
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt { display: flex; align-items: flex-start; gap: 9px; padding: 8px 11px; border-radius: 8px; border: 1.5px solid var(--border); cursor: pointer; background: #fff; transition: all 0.15s; font-size: 13.5px; }
+.opt:hover { border-color: var(--green-light); background: var(--green-pale); }
+.opt.selected { border-color: var(--blue); background: #e8f4fd; }
+.opt.correct-ans { border-color: #2dc653 !important; background: #d4edda !important; font-weight: 600; }
+.opt.wrong-ans { border-color: var(--red) !important; background: #f8d7da !important; }
+.opt-label { width: 22px; height: 22px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; }
+.opt.selected .opt-label { background: var(--blue); color: #fff; }
+.opt.correct-ans .opt-label { background: #2dc653; color: #fff; }
+.opt.wrong-ans .opt-label { background: var(--red); color: #fff; }
+
+.explanation { margin-top: 9px; padding: 9px 12px; background: #e8f5e9; border-radius: 8px; border-left: 3px solid var(--green-mid); font-size: 12.5px; color: #1b4332; display: none; }
+.explanation.shown { display: block; }
+
+.q-footer { padding: 9px 15px 12px; display: flex; gap: 8px; align-items: center; }
+.check-btn { padding: 7px 18px; border-radius: 16px; border: none; background: var(--green-mid); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+.check-btn:hover { background: var(--green-dark); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.55); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.modal-overlay.shown { opacity: 1; pointer-events: all; }
+.modal { background: #fff; border-radius: 18px; padding: 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s; }
+.modal-overlay.shown .modal { transform: translateY(0); }
+.modal-btn { display: block; width: 100%; padding: 11px; background: var(--green-mid); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px; transition: background 0.18s; }
+.modal-btn:hover { background: var(--green-dark); }
+
+.review-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 10px 0; }
+.review-cell { width: 100%; aspect-ratio: 1; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; cursor: pointer; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); transition: all 0.15s; }
+.review-cell:hover { border-color: var(--green-light); }
+.review-cell.done-correct { background: #d4edda; border-color: #2dc653; color: #155724; }
+.review-cell.done-wrong { background: #f8d7da; border-color: var(--red); color: #721c24; }
+.review-cell.flagged-cell { background: #fff8e1; border-color: var(--gold-dark); color: var(--gold-dark); }
+
+@media (max-width: 480px) {
+  .header h1 { font-size: 15px; }
+  .timer-display { font-size: 20px; }
+  .q-text { font-size: 13px; }
+  .review-grid { grid-template-columns: repeat(8, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">Khoa Dược liệu – Bộ môn Thực vật · HK2 · 2025-2026</div>
+  <h1>🌿 ĐỀ THI TRẮC NGHIỆM THỰC VẬT DƯỢC – K80</h1>
+  <div class="header-meta">75 câu hỏi · 60 phút · Chỉ 1 đáp án đúng</div>
+  <div class="de-badge">ĐỀ SỐ 2</div>
+</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="timer-row">
+      <div class="timer-block">
+        <div>
+          <div class="timer-label">⏱ Thời gian còn lại</div>
+          <div class="timer-display" id="timer-display">60:00</div>
+        </div>
+      </div>
+      <div class="stat-chips">
+        <div class="chip">Tổng: <strong>75</strong></div>
+        <div class="chip done">Đã làm: <strong id="done-count">0</strong></div>
+        <div class="chip correct">Đúng: <strong id="correct-count">0</strong></div>
+        <div class="chip wrong">Sai: <strong id="wrong-count">0</strong></div>
+        <div class="chip" style="color:var(--gold-dark);border-color:var(--gold-dark);background:#fff8e1">Điểm: <strong id="score-pct">—</strong></div>
+      </div>
+    </div>
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    <div class="ctrl-row">
+      <button class="ctrl-btn primary" onclick="showReview()">📋 Bảng câu hỏi</button>
+      <button class="ctrl-btn" onclick="jumpToNext()">⏭ Câu chưa làm</button>
+      <button class="ctrl-btn" onclick="showFlagged()">🚩 Câu đánh dấu</button>
+      <button class="ctrl-btn gold" onclick="showSummary()">📊 Kết quả</button>
+      <button class="ctrl-btn danger-btn" onclick="resetExam()">🔄 Làm lại</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-filter" id="section-filter">
+  <button class="sflt active" onclick="filterSection('all')">Tất cả (75)</button>
+  <button class="sflt" onclick="filterSection('TV1')">TV1 · Tế bào & Mô (8)</button>
+  <button class="sflt" onclick="filterSection('TV2')">TV2 · Rễ Thân Lá (10)</button>
+  <button class="sflt" onclick="filterSection('TV3')">TV3 · Hoa Quả Hạt (10)</button>
+  <button class="sflt" onclick="filterSection('TV4')">TV4 · Nấm (5)</button>
+  <button class="sflt" onclick="filterSection('TV5')">TV5 · Rêu Quyết Thông (4)</button>
+  <button class="sflt" onclick="filterSection('TV6')">TV6 · Phân loại Ngọc lan (28)</button>
+  <button class="sflt" onclick="filterSection('TV7')">TV7 · Tổng hợp cây (10)</button>
+</div>
+
+<div class="main" id="quiz-container"></div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<script>
+const questions = [
+
+// ===== TV1: TẾ BÀO & MÔ – 8 CÂU =====
+{id:1,sec:'TV1',level:'easy',topic:'Tế bào',
+ text:'Không bào trung tâm (central vacuole) trong tế bào thực vật trưởng thành có chức năng:',
+ opts:['A. Tổng hợp protein','B. Duy trì áp suất thẩm thấu, tích lũy chất dự trữ và sản phẩm thải','C. Quang hợp','D. Hô hấp tế bào'],
+ ans:1,
+ explain:'Không bào trung tâm: chiếm 80-90% thể tích tế bào trưởng thành. Chức năng: duy trì áp suất thẩm thấu (tạo áp suất trương), tích lũy chất dự trữ (đường, acid hữu cơ), chứa sắc tố anthocyanin, chất thải, chất độc.'},
+
+{id:2,sec:'TV1',level:'easy',topic:'Tế bào',
+ text:'Sắc tố nào tạo ra màu đỏ, tím, xanh của hoa và quả, nằm trong không bào?',
+ opts:['A. Diệp lục (chlorophyll)','B. Carotenoid','C. Anthocyanin','D. Xanthophyll'],
+ ans:2,
+ explain:'Anthocyanin là flavonoid tan trong nước, nằm trong KHÔNG BÀO, tạo màu đỏ-tím-xanh tùy pH. Carotenoid nằm trong sắc lạp, tạo màu vàng-cam-đỏ. Diệp lục trong lục lạp tạo màu xanh lá.'},
+
+{id:3,sec:'TV1',level:'medium',topic:'Tế bào',
+ text:'Chất nhầy (mucilage) khác với nhựa (resin) ở điểm nào?',
+ opts:['A. Nhầy tan trong nước, nhựa không tan trong nước','B. Nhựa tan trong nước, nhầy không tan','C. Cả hai đều tan trong nước','D. Cả hai đều không tan trong nước'],
+ ans:0,
+ explain:'Chất nhầy (mucilage): polysaccharide, TAN trong nước → dung dịch nhớt. Ví dụ: lá lô hội, hạt lanh, vỏ cây dâu. Nhựa (resin): terpenoid, KHÔNG TAN trong nước, tan trong dung môi hữu cơ. Ví dụ: nhựa thông, nhựa trám.'},
+
+{id:4,sec:'TV1',level:'medium',topic:'Mô',
+ text:'Mô phân sinh gian lóng (intercalary meristem) ở họ Lúa (Poaceae) nằm ở vị trí nào?',
+ opts:['A. Ở đầu ngọn thân','B. Ở gốc của mỗi lóng thân','C. Ở mắt thân','D. Ở rễ phụ'],
+ ans:1,
+ explain:'Mô phân sinh gian lóng nằm ở GỐC MỖI LÓNG (internode) của cây họ Lúa và một số họ khác. Giúp thân tái sinh và tiếp tục mọc dài sau khi bị cắt (ví dụ: cỏ mọc lại sau khi cắt).'},
+
+{id:5,sec:'TV1',level:'medium',topic:'Mô',
+ text:'Mô dẫn gồm mấy loại mô con? Kể tên:',
+ opts:['A. 2 loại: gỗ (xylem) và libe (phloem)','B. 3 loại: gỗ, libe và tia tủy','C. 4 loại: gỗ, libe, tia tủy, tầng sinh','D. 2 loại: mạch rây và quản bào'],
+ ans:0,
+ explain:'Mô dẫn gồm 2 loại: Gỗ (xylem) – dẫn nhựa nguyên (nước + khoáng) từ rễ lên; Libe (phloem) – dẫn nhựa luyện (sản phẩm quang hợp) từ lá đến các cơ quan. Cả hai thường tạo thành bó dẫn.'},
+
+{id:6,sec:'TV1',level:'hard',topic:'Mô',
+ text:'Tế bào đá (sclereids/stone cells) trong thịt quả Lê có hình dạng và cấu tạo:',
+ opts:['A. Hình sợi dài, vách dày hóa gỗ, tế bào chết','B. Hình cầu hoặc bất định, vách dày hóa gỗ nhiều lớp có ống thông (pit), tế bào chết','C. Hình sao, tế bào sống, vách mỏng cellulose','D. Hình trụ, vách mỏng, có nhiều lục lạp'],
+ ans:1,
+ explain:'Tế bào đá (thể cứng – brachysclereid) trong quả Lê: hình cầu/bầu dục không đều, vách rất dày hóa gỗ (lignin) có nhiều ống thông (bordered pit), tế bào CHẾT. Tạo cảm giác sạn khi ăn lê.'},
+
+{id:7,sec:'TV1',level:'hard',topic:'Mô',
+ text:'Ống nhựa mủ (laticifer) phân loại gồm mấy loại? Họ Euphorbiaceae thuộc loại nào?',
+ opts:['A. 2 loại: nối tiếp và phân nhánh; Euphorbiaceae có loại phân nhánh','B. 2 loại: nối tiếp và phân nhánh; Euphorbiaceae có loại không phân nhánh (non-articulated)','C. Chỉ 1 loại: có vách ngăn','D. 3 loại: đơn, kép, phân nhánh'],
+ ans:1,
+ explain:'Laticifer: (1) Có vách ngăn (articulated) – tế bào thông nhau tạo mạng; (2) Không có vách ngăn (non-articulated) – một tế bào khổng lồ phân nhánh. Euphorbiaceae (thầu dầu, cao su) có laticifer KHÔNG vách ngăn, phân nhánh khắp cây.'},
+
+{id:8,sec:'TV1',level:'easy',topic:'Tế bào',
+ text:'Hạt aleuron (aleurone grains) trong tế bào hạt là dạng tích lũy của chất gì?',
+ opts:['A. Tinh bột','B. Protein dự trữ','C. Lipid','D. Đường'],
+ ans:1,
+ explain:'Hạt aleuron là thể vùi chứa PROTEIN DỰ TRỮ trong không bào nhỏ, gặp trong hạt các cây như lúa mì, đậu. Lớp aleuron ở hạt ngũ cốc (giữa cám và nội nhũ tinh bột) giàu protein, enzyme.'},
+
+// ===== TV2: RỄ – THÂN – LÁ – 10 CÂU =====
+{id:9,sec:'TV2',level:'easy',topic:'Rễ',
+ text:'Rễ cọc (taproot) đặc trưng cho:',
+ opts:['A. Cây một lá mầm (lớp Hành)','B. Cây hai lá mầm (lớp Ngọc Lan)','C. Cây Dương xỉ','D. Cây Rêu'],
+ ans:1,
+ explain:'Cây hai lá mầm (Ngọc Lan): rễ cọc – một rễ chính phát triển thẳng xuống từ rễ mầm. Cây một lá mầm (Hành): rễ chùm – nhiều rễ bằng nhau từ gốc thân (rễ mầm thoái hóa sớm).'},
+
+{id:10,sec:'TV2',level:'easy',topic:'Thân',
+ text:'Cấu tạo nào của cây giúp phân biệt thân với rễ khi quan sát bên ngoài?',
+ opts:['A. Thân có màu nâu; rễ có màu trắng','B. Thân có đốt, mắt, lá và chồi; rễ không có lá và chồi (chỉ có chóp rễ và lông hút)','C. Thân mọc ngang; rễ mọc thẳng đứng','D. Thân không có bó mạch; rễ có bó mạch'],
+ ans:1,
+ explain:'Phân biệt thân – rễ: Thân có ĐỐT-MẮT, CHỒI, LÁ (kể cả thân biến dạng như thân rễ cũng có vảy lá, chồi). Rễ KHÔNG có những cấu trúc này; chỉ có chóp rễ, vùng lông hút. Bó mạch có ở cả hai.'},
+
+{id:11,sec:'TV2',level:'medium',topic:'Rễ',
+ text:'Cây tầm gửi (Loranthus, Viscum) là loại ký sinh gì và đặc điểm rễ:',
+ opts:['A. Toàn ký sinh – không có lục lạp, rễ mút đâm vào mạch gỗ và libe của cây chủ','B. Bán ký sinh – có lục lạp, rễ mút chỉ đâm vào mạch gỗ của cây chủ để lấy nước','C. Cộng sinh – rễ bao bọc rễ cây chủ','D. Hoại sinh – rễ phát triển trong đất mục'],
+ ans:1,
+ explain:'Tầm gửi (Loranthus, Viscum): BÁN KÝ SINH (hemiparasite) – có lục lạp, tự quang hợp được nhưng hút nước và khoáng từ cây chủ. Rễ mút (haustorium) chỉ xâm nhập vào MẠCH GỖ. Khác: Dây tơ hồng (Cuscuta) – toàn ký sinh.'},
+
+{id:12,sec:'TV2',level:'medium',topic:'Thân',
+ text:'Củ khoai tây (Solanum tuberosum) là loại cơ quan biến dạng gì?',
+ opts:['A. Rễ củ (root tuber)','B. Thân củ (stem tuber)','C. Thân rễ (rhizome)','D. Hành (bulb)'],
+ ans:1,
+ explain:'Khoai tây là THÂN CỦ (stem tuber): thân nằm dưới đất phình to tích lũy tinh bột. Bằng chứng: có MẮT (chồi ngủ) phân bố theo kiểu xoắn ốc – đặc trưng của thân. Rễ củ (Sắn, Cà rốt) không có mắt.'},
+
+{id:13,sec:'TV2',level:'medium',topic:'Lá',
+ text:'Lá bắc (bract) khác lá thường ở điểm nào?',
+ opts:['A. Lá bắc to hơn lá thường','B. Lá bắc nằm ở nách hoa hoặc cụm hoa, thường biến dạng về hình dạng và màu sắc','C. Lá bắc luôn màu trắng','D. Lá bắc không có gân'],
+ ans:1,
+ explain:'Lá bắc (bract): lá biến dạng nằm ở nách hoa (cuống hoa mọc từ nách lá bắc). Thường nhỏ hơn, dạng vảy, đôi khi màu sắc sặc sỡ thay thế cánh hoa (Cây Bougainvillea). Tổng bao (involucre) = lá bắc tập trung dưới cụm hoa (họ Cúc).'},
+
+{id:14,sec:'TV2',level:'hard',topic:'Thân',
+ text:'Trong cấu tạo gỗ (wood anatomy), tia tủy (medullary rays) có chức năng:',
+ opts:['A. Dẫn nhựa từ rễ lên lá','B. Vận chuyển nước và chất hữu cơ theo chiều ngang giữa gỗ và libe','C. Nâng đỡ cơ học cho thân','D. Tiết tinh dầu'],
+ ans:1,
+ explain:'Tia tủy (medullary/wood rays): tế bào mô mềm xếp theo hướng tâm (radially), vận chuyển nước và chất hữu cơ THEO CHIỀU NGANG giữa gỗ và libe (ngang trục). Quan trọng trong nhận dạng dược liệu gỗ: tia tủy 1-nhiều dãy.'},
+
+{id:15,sec:'TV2',level:'hard',topic:'Rễ',
+ text:'Nốt sần (root nodule) ở rễ cây họ Đậu (Fabaceae) là kết quả cộng sinh với:',
+ opts:['A. Nấm rễ (mycorrhiza)','B. Vi khuẩn Rhizobium – cố định đạm (N₂ → NH₃)','C. Tảo lam cố định đạm','D. Vi khuẩn phân giải cellulose'],
+ ans:1,
+ explain:'Nốt sần rễ họ Đậu: vi khuẩn Rhizobium (gram âm) xâm nhập vào tế bào vỏ rễ, tạo nốt sần. Vi khuẩn cố định N₂ khí quyển → NH₃ nhờ enzyme nitrogenase. Cây cung cấp đường (quang hợp); vi khuẩn cung cấp đạm → cộng sinh có lợi.'},
+
+{id:16,sec:'TV2',level:'easy',topic:'Lá',
+ text:'Lá ghép (compound leaf) khác lá đơn (simple leaf) bằng cách nhận biết đơn giản nhất:',
+ opts:['A. Lá ghép nhỏ hơn lá đơn','B. Lá ghép gồm nhiều lá chét (leaflet) trên một cuống chung; mỗi lá chét không có chồi nách','C. Lá ghép không có cuống','D. Lá ghép luôn mọc đối'],
+ ans:1,
+ explain:'Lá kép (ghép): cuống chung mang nhiều lá chét. Lá chét KHÔNG có chồi nách (chỉ cuống chung mới có chồi nách). Để phân biệt: tìm chồi nách – lá kép chỉ có một chồi ở nách cuống chung, không có ở nách lá chét.'},
+
+{id:17,sec:'TV2',level:'medium',topic:'Lá',
+ text:'Phiến lá (leaf blade) phân hóa thành mô giậu (palisade tissue) và mô xốp (spongy tissue). Mô giậu nằm ở:',
+ opts:['A. Phía dưới gần mặt dưới lá','B. Phía trên gần mặt trên lá, tế bào hình trụ dài thẳng đứng giàu lục lạp','C. Ở giữa phiến lá','D. Xung quanh gân lá'],
+ ans:1,
+ explain:'Mô giậu (palisade parenchyma): phía TRÊN, gần mặt trên lá, tế bào hình trụ dài thẳng đứng xếp sát nhau, giàu lục lạp → quang hợp hiệu quả. Mô xốp (spongy): phía dưới, tế bào hình dạng bất định, nhiều khoảng gian bào → trao đổi khí.'},
+
+{id:18,sec:'TV2',level:'hard',topic:'Thân',
+ text:'Vòng năm (annual ring) trong gỗ hình thành do:',
+ opts:['A. Sự phân chia của mô phân sinh ngọn theo mùa','B. Sự hoạt động theo mùa của tượng tầng: gỗ mùa xuân (tế bào to, vách mỏng) và gỗ mùa hè/thu (tế bào nhỏ, vách dày)','C. Sự thay thế libe theo năm','D. Sự phân hủy tế bào già theo mùa đông'],
+ ans:1,
+ explain:'Vòng năm: Mùa xuân/hè → tượng tầng hoạt động mạnh → gỗ sớm (early wood): tế bào to, vách mỏng, màu nhạt. Mùa thu → hoạt động chậm → gỗ muộn (late wood): tế bào nhỏ, vách dày, màu đậm. Ranh giới hai loại gỗ tạo vòng.'},
+
+// ===== TV3: HOA – QUẢ – HẠT – 10 CÂU =====
+{id:19,sec:'TV3',level:'easy',topic:'Hoa',
+ text:'Hoa lưỡng tính (bisexual flower) là hoa:',
+ opts:['A. Chỉ có nhị','B. Chỉ có nhụy','C. Có cả nhị và nhụy trong cùng một hoa','D. Không có nhị cũng không có nhụy'],
+ ans:2,
+ explain:'Hoa lưỡng tính (perfect flower): có cả nhị (bộ phận đực) và nhụy (bộ phận cái) trong cùng một hoa. Hoa đơn tính: chỉ có nhị (hoa đực) hoặc chỉ có nhụy (hoa cái). Hoa vô tính: không có cả hai (hoa lưỡi ở rìa đầu hoa Cúc).'},
+
+{id:20,sec:'TV3',level:'easy',topic:'Quả',
+ text:'Quả thật (true fruit) được phát triển từ:',
+ opts:['A. Đế hoa phình to','B. Bầu nhụy (ovary) sau khi thụ phấn','C. Lá bắc biến đổi','D. Đài hoa tồn tại và phình to'],
+ ans:1,
+ explain:'Quả thật: phát triển từ BẦU NHỤY sau khi thụ phấn và thụ tinh. Quả giả: phát triển từ các bộ phận khác (đế hoa phình → quả táo/Rosaceae; đài tồn tại → quả điều; bao hoa tồn tại → quả dâu tằm).'},
+
+{id:21,sec:'TV3',level:'medium',topic:'Hoa',
+ text:'Nhụy hoa (pistil) có cấu tạo gồm mấy phần? Kể tên:',
+ opts:['A. 2 phần: bầu và vòi','B. 3 phần: bầu (ovary), vòi (style), đầu nhụy (stigma)','C. 2 phần: đầu nhụy và bầu','D. 4 phần: bầu, vòi, đầu nhụy, lá noãn'],
+ ans:1,
+ explain:'Nhụy (pistil/gynoecium) gồm 3 phần: (1) Bầu nhụy (ovary) – chứa noãn; (2) Vòi nhụy (style) – nối bầu với đầu nhụy; (3) Đầu nhụy (stigma) – bề mặt tiếp nhận hạt phấn, thường có gai/nhớt. Bầu chứa noãn → thành quả và hạt.'},
+
+{id:22,sec:'TV3',level:'medium',topic:'Hoa',
+ text:'Cụm hoa đuôi sóc (catkin/ament) thường thụ phấn nhờ:',
+ opts:['A. Côn trùng','B. Chim','C. Gió','D. Nước'],
+ ans:2,
+ explain:'Cụm hoa đuôi sóc (catkin): trục dài treo lủng lẳng, hoa nhỏ không có cánh hoa, không có mật hoa → thụ phấn nhờ GIÓ (anemophily). Gặp ở Dẻ (Fagaceae), Liễu (Salicaceae), Mộc lan đực. Hoa nhỏ, phấn nhiều, nhẹ.'},
+
+{id:23,sec:'TV3',level:'medium',topic:'Hoa',
+ text:'Hoa thức ↑ K(5) C(1+2+2) A(9)+1 G(1) đặc trưng cho:',
+ opts:['A. Phân họ Đậu (Faboideae)','B. Phân họ Vang (Caesalpinioideae)','C. Phân họ Đậu gai (Mimosoideae)','D. Họ Cải (Brassicaceae)'],
+ ans:0,
+ explain:'Phân họ Faboideae (Đậu cánh bướm): ↑ K(5) C(1+2+2) A(9)+1 G(1). Cánh hoa: 1 cờ + 2 chèo + 2 thuyền. Nhị: 9 dính nhau + 1 tự do (nhị hai bó – diadelphous). Nhụy: 1 lá noãn, bầu trên.'},
+
+{id:24,sec:'TV3',level:'hard',topic:'Quả',
+ text:'Quả cải (silique) của họ Cải (Brassicaceae) đặc trưng ở điểm:',
+ opts:['A. Quả không nứt, 1 hạt','B. Quả khô nứt theo 2 đường, 2 tâm bì, có vách ngăn giữa (replum) chia thành 2 ô','C. Quả mọng, nhiều hạt','D. Quả hạch, 1 hạt'],
+ ans:1,
+ explain:'Quả giác (silique): khô nứt từ dưới lên theo 2 đường bụng của 2 tâm bì, để lộ vách ngăn (replum) ở giữa. Chia 2 ô, nhiều hạt. Quả giác ngắn (silicle): ngắn và rộng (Mù tạt – Capsella, Raphanus).'},
+
+{id:25,sec:'TV3',level:'easy',topic:'Hạt',
+ text:'Phôi (embryo) gồm những bộ phận nào?',
+ opts:['A. Rễ mầm, thân mầm, lá mầm, chồi mầm','B. Vỏ hạt, nội nhũ, rễ mầm','C. Lá mầm và nội nhũ','D. Chỉ có rễ mầm và lá mầm'],
+ ans:0,
+ explain:'Phôi (embryo) gồm: (1) Rễ mầm (radicle) – sẽ thành rễ; (2) Thân mầm (hypocotyl + epicotyl); (3) Lá mầm (cotyledon) – 1 lá (1 lá mầm) hoặc 2 lá (2 lá mầm); (4) Chồi mầm (plumule) – sẽ thành chồi ngọn. '},
+
+{id:26,sec:'TV3',level:'medium',topic:'Quả',
+ text:'Quả tụ (aggregate fruit) khác quả kép (multiple fruit) ở điểm:',
+ opts:['A. Quả tụ từ nhiều hoa; quả kép từ một hoa','B. Quả tụ từ nhiều lá noãn của một hoa; quả kép từ nhiều hoa trên một cụm hoa','C. Quả tụ từ một lá noãn; quả kép từ nhiều lá noãn','D. Không có sự khác biệt'],
+ ans:1,
+ explain:'Quả tụ (aggregate fruit): một hoa có nhiều lá noãn rời → nhiều quả nhỏ tụ lại (quả Dâu tây – Fragaria, quả Mâm xôi – Rubus). Quả kép (multiple/composite fruit): NHIỀU HOA trên một cụm hoa → đế hoa cụm to (Dứa – Ananas, Dâu tằm – Morus).'},
+
+{id:27,sec:'TV3',level:'hard',topic:'Hoa',
+ text:'Bầu dưới (inferior ovary) hình thành khi:',
+ opts:['A. Bầu nằm hoàn toàn phía trên các bộ phận hoa khác','B. Bầu nằm phía dưới điểm đính của đài, tràng, nhị (các bộ phận hoa đính trên đỉnh bầu)','C. Bầu nằm ở giữa các bộ phận hoa','D. Bầu không có vòi nhụy'],
+ ans:1,
+ explain:'Bầu dưới (epigynous): bầu nhụy được bao bọc và hợp nhất với đế hoa lõm; đài, tràng, nhị đính trên ĐỈNH bầu. Ví dụ: Táo, Lê (Rosaceae), Bầu bí (Cucurbitaceae), Cúc (Asteraceae), Cà phê (Rubiaceae). Trên hoa đồ: G có gạch dưới.'},
+
+{id:28,sec:'TV3',level:'medium',topic:'Hạt',
+ text:'Nội nhũ (endosperm) của hạt Hạt kín (Angiospermae) là thể nào về bộ nhiễm sắc thể?',
+ opts:['A. Đơn bội (n)','B. Lưỡng bội (2n)','C. Tam bội (3n) do thụ tinh kép','D. Tứ bội (4n)'],
+ ans:2,
+ explain:'Thụ tinh kép ở Hạt kín: (1) Tinh tử 1 (n) + Trứng (n) → Hợp tử (2n) → Phôi. (2) Tinh tử 2 (n) + Nhân cực (2n) → Nội nhũ (3n) – TAM BỘI. Đây là đặc điểm riêng biệt của Hạt kín, không có ở Hạt trần.'},
+
+// ===== TV4: NẤM – 5 CÂU =====
+{id:29,sec:'TV4',level:'easy',topic:'Nấm',
+ text:'Vách tế bào nấm khác vách tế bào thực vật ở thành phần hóa học:',
+ opts:['A. Nấm có cellulose; thực vật có chitin','B. Nấm có chitin; thực vật có cellulose','C. Cả hai đều có cellulose','D. Cả hai đều có chitin'],
+ ans:1,
+ explain:'Vách tế bào nấm: CHITIN (polymer N-acetylglucosamine) – giống vỏ côn trùng. Vách tế bào thực vật: CELLULOSE (polymer glucose). Đây là lý do nấm được xếp vào giới Fungi riêng biệt, không cùng giới Thực vật.'},
+
+{id:30,sec:'TV4',level:'medium',topic:'Nấm',
+ text:'Nấm Hương (Lentinula edodes) và nấm Linh chi (Ganoderma) khác nhau về:',
+ opts:['A. Nhóm phân loại: Nấm Hương – Ascomycota; Linh chi – Basidiomycota','B. Cả hai đều Basidiomycota nhưng khác bộ, thể quả và thành phần hoạt chất','C. Nhóm phân loại: Nấm Hương – Basidiomycota; Linh chi – Ascomycota','D. Nấm Hương có hệ sợi nấm; Linh chi không có'],
+ ans:1,
+ explain:'Cả nấm Hương (Lentinula edodes) và Linh chi (Ganoderma lucidum) đều thuộc Basidiomycota (nấm đảm). Khác nhau: Nấm Hương – họ Marasmiaceae, ăn được, chứa lentinan (beta-glucan). Linh chi – họ Ganodermataceae, cứng (ganoderma = bóng láng), chứa ganoderic acid (triterpen).'},
+
+{id:31,sec:'TV4',level:'medium',topic:'Nấm',
+ text:'Ergot (nấm cựa gà – Claviceps purpurea) ký sinh trên cây nào và gây độc thế nào?',
+ opts:['A. Ký sinh trên ngô, sản xuất độc tố aflatoxin gây ung thư gan','B. Ký sinh trên lúa mạch/lúa mì, sản xuất alkaloid ergot (ergotamin) gây co mạch, hoại tử','C. Ký sinh trên lúa nước, gây bệnh đạo ôn','D. Ký sinh trên cây đậu, sản xuất mycotoxin gây nôn mửa'],
+ ans:1,
+ explain:'Claviceps purpurea: ký sinh trên noãn lúa mạch → tạo "cựa" (sclerotium) tím đen. Chứa alkaloid ergot (ergotamine, ergometrine): gây co mạch → hoại tử chi, co tử cung. Lịch sử: gây bệnh "lửa thánh Anthony". Ứng dụng: ergometrin cầm máu sau sinh.'},
+
+{id:32,sec:'TV4',level:'hard',topic:'Nấm',
+ text:'Mycorrhiza (nấm rễ) là cộng sinh giữa nấm và rễ cây. Ecto-mycorrhiza khác endo-mycorrhiza ở:',
+ opts:['A. Ecto: sợi nấm xâm nhập vào tế bào rễ; Endo: bao bọc bên ngoài','B. Ecto: sợi nấm bao bọc bên ngoài rễ, không xâm nhập vào tế bào; Endo: sợi nấm xâm nhập vào tế bào vỏ rễ (tạo arbuscule, vesicle)','C. Ecto ở cây gỗ lớn; Endo ở cây thảo','D. Ecto có hại; Endo có lợi'],
+ ans:1,
+ explain:'Ectomycorrhiza: sợi nấm bao bọc BÊN NGOÀI rễ tạo "mantle", xâm nhập giữa tế bào (apoplast) → tạo "Hartig net". Không vào trong tế bào. Gặp ở cây gỗ lớn (thông, dẻ). Endomycorrhiza (AM): sợi nấm vào TRONG TẾ BÀO → tạo arbuscule (cấu trúc trao đổi), vesicle. Gặp ở 80% cây trồng.'},
+
+{id:33,sec:'TV4',level:'easy',topic:'Nấm',
+ text:'Nấm Penicillium chrysogenum được dùng để sản xuất kháng sinh bằng phương pháp:',
+ opts:['A. Tổng hợp hóa học hoàn toàn','B. Lên men chìm (submerged fermentation) trong nồi lên men công nghiệp','C. Chiết xuất từ rừng tự nhiên','D. Tổng hợp bán tổng hợp từ amino acid'],
+ ans:1,
+ explain:'Penicillin công nghiệp: lên men chìm (submerged fermentation) – Penicillium chrysogenum nuôi trong nồi lên men lớn (500.000 lít) với môi trường dinh dưỡng, thông khí, khuấy → thu penicillin từ dịch lọc. Sản lượng tăng hàng nghìn lần so với phương pháp ban đầu của Fleming.'},
+
+// ===== TV5: RÊU – QUYẾT – THÔNG – 4 CÂU =====
+{id:34,sec:'TV5',level:'easy',topic:'Rêu',
+ text:'Trong chu trình sống của Rêu (Bryophyta), thể nào chiếm ưu thế?',
+ opts:['A. Thể bào tử (sporophyte – 2n)','B. Thể giao tử (gametophyte – n)','C. Cả hai bằng nhau','D. Không có thể giao tử'],
+ ans:1,
+ explain:'Rêu (Bryophyta): THỂ GIAO TỬ (n) chiếm ưu thế, sống độc lập, có diệp lục quang hợp – đây là cây rêu ta nhìn thấy. Thể bào tử (2n) sống ký sinh trên thể giao tử, bao gồm cuống và hộp bào tử (capsule).'},
+
+{id:35,sec:'TV5',level:'medium',topic:'Quyết',
+ text:'Túi bào tử (sporangium) của Dương xỉ tập hợp thành nhóm gọi là:',
+ opts:['A. Strobilus (nón)','B. Sori – thường nằm ở mặt dưới lá (pinna)','C. Cones','D. Strobile'],
+ ans:1,
+ explain:'Dương xỉ (Polypodiopsida): túi bào tử (sporangium) tập hợp thành SORI (số ít: sorus) ở mặt dưới lá (frond). Mỗi sorus có thể được che bởi màng indusium. Vị trí, hình dạng sori là đặc điểm phân loại quan trọng.'},
+
+{id:36,sec:'TV5',level:'medium',topic:'Thông',
+ text:'Hạt trần (Gymnospermae) gồm bao nhiêu lớp chính? Kể tên:',
+ opts:['A. 2 lớp: Thông và Tuế','B. 4 lớp: Tuế (Cycadopsida), Bạch quả (Ginkgopsida), Thông (Pinopsida), Dây gắm (Gnetopsida)','C. 3 lớp: Tuế, Thông, Dây gắm','D. 5 lớp'],
+ ans:1,
+ explain:'Gymnospermae gồm 4 lớp: (1) Cycadopsida (Tuế) – nguyên thủy nhất, dạng cọ; (2) Ginkgopsida (Bạch quả) – chỉ còn 1 loài Ginkgo biloba; (3) Pinopsida (Thông) – đa dạng nhất (pine, fir, spruce, cedar); (4) Gnetopsida (Dây gắm) – tiến hóa nhất, có mạch gỗ thật.'},
+
+{id:37,sec:'TV5',level:'hard',topic:'Quyết',
+ text:'Bèo hoa dâu (Azolla) thuộc ngành gì và đặc điểm nổi bật về ứng dụng nông nghiệp?',
+ opts:['A. Rêu – cố định đạm nhờ cộng sinh với vi khuẩn Rhizobium','B. Quyết – bèo ong (Salviniaceae/Azollaceae), cộng sinh với vi khuẩn lam Anabaena cố định đạm N₂','C. Tảo – quang hợp dưới nước','D. Hạt kín – thực vật nổi'],
+ ans:1,
+ explain:'Bèo hoa dâu (Azolla): thuộc Quyết lá nhỏ (Azollaceae). Đặc biệt: lá có túi chứa VI KHUẨN LAM Anabaena azollae cộng sinh → cố định N₂ → phân bón sinh học tự nhiên. Dùng làm phân xanh trong ruộng lúa – tăng năng suất.'},
+
+// ===== TV6: PHÂN LOẠI NGÀNH NGỌC LAN – 28 CÂU =====
+// Phân lớp Ngọc Lan
+{id:38,sec:'TV6',level:'easy',topic:'Họ Mao Lương – Ranunculaceae',
+ text:'Ô đầu (Aconitum napellus/carmichaelii) thuộc họ gì? Bộ phận dùng và hoạt chất chính:',
+ opts:['A. Họ Cà (Solanaceae) – hạt, solanin','B. Họ Hoàng Liên (Ranunculaceae) – củ rễ (rễ phụ phình to), alcaloid aconitine','C. Họ Mã tiền (Loganiaceae) – hạt, strychnine','D. Họ Thuốc phiện (Papaveraceae) – nhựa mủ, morphin'],
+ ans:1,
+ explain:'Ô đầu (Aconitum): họ Ranunculaceae. Củ rễ (Phụ tử khi chế biến) chứa alcaloid diterpen: aconitine (cực độc). Tác dụng: ức chế kênh Na⁺, gây tê liệt. Chế biến đúng: thủy phân aconitine → aconine (ít độc) → dùng giảm đau, chữa thấp khớp. Dùng thận trọng.'},
+
+{id:39,sec:'TV6',level:'medium',topic:'Họ Sen – Nelumbonaceae',
+ text:'Cây Sen (Nelumbo nucifera) đặc trưng ở đặc điểm nào của họ Nelumbonaceae?',
+ opts:['A. Hoa nhỏ màu vàng, lá nổi trên mặt nước','B. Lá tròn khổng lồ không thấm nước (hiệu ứng lotus), hoa lớn nhiều cánh, đế hoa hình nón chứa quả','C. Thân leo bằng tua cuốn, hoa trắng','D. Cây nhỏ ưa bóng, quả mọng đỏ'],
+ ans:1,
+ explain:'Nelumbonaceae (Sen): Lá tròn to, nổi hoặc vươn cao khỏi nước, bề mặt siêu kị nước (lotus effect – cấu trúc nano). Hoa lớn đẹp. Đế hoa sau thụ phấn phình to hình nón chứa các quả bế. Bộ phận làm thuốc: hạt (Liên tử), lá (Liên diệp), tua nhị (Liên tu), đế hoa (Liên phòng), rễ củ (Ngẫu tiết).'},
+
+{id:40,sec:'TV6',level:'medium',topic:'Họ Thuốc Phiện – Papaveraceae',
+ text:'Thuốc phiện (Papaver somniferum) – đặc điểm họ Papaveraceae nhận biết:',
+ opts:['A. Lá đối, nhựa mủ trắng, hoa mẫu 5','B. Cây thảo, nhựa mủ trắng/vàng/đỏ, hoa đều mẫu 2 (K2 sớm rụng, C2+2, A∞ G(∞))','C. Cây leo, không có nhựa mủ, hoa không đều','D. Lá kép, nhựa mủ đỏ, quả đậu'],
+ ans:1,
+ explain:'Papaveraceae: cây thảo có nhựa mủ (latex) trắng/vàng/đỏ, đài 2 mảnh sớm rụng (caducous), tràng 4 cánh (2+2), nhị nhiều, hoa đều. Quả nang. Hoạt chất: alcaloid isoquinoline (morphin, codein, papaverin trong thuốc phiện; chelerithin trong Cây Celandine).'},
+
+{id:41,sec:'TV6',level:'easy',topic:'Họ Dâu Tằm – Moraceae',
+ text:'Cây Dâu tằm (Morus alba) thuộc họ nào? Quả Dâu tằm là loại quả gì?',
+ opts:['A. Họ Hoa hồng (Rosaceae) – quả tụ','B. Họ Dâu tằm (Moraceae) – quả kép (multiple fruit) do các hoa trên cụm hoa tạo thành','C. Họ Nho (Vitaceae) – quả chùm','D. Họ Cà phê (Rubiaceae) – quả mọng'],
+ ans:1,
+ explain:'Moraceae (Dâu tằm): cây gỗ/thảo có mủ trắng. Quả Dâu tằm là QUẢ KÉP (multiple fruit): từ toàn bộ cụm hoa đuôi sóc, bao hoa của mỗi hoa phình to thành thịt quả. Đại diện: Dâu tằm (Morus), Sung (Ficus), Mít (Artocarpus), Mít tố nữ.'},
+
+{id:42,sec:'TV6',level:'medium',topic:'Họ Trúc Đào – Apocynaceae',
+ text:'Đặc điểm hoa của họ Trúc Đào (Apocynaceae) dễ nhận biết nhất:',
+ opts:['A. Hoa mẫu 4, không có nhị','B. Hoa đều mẫu 5, tràng hình phễu/chuông, nhị 5 dính đầu nhụy, có thể có mũ nhụy, mủ trắng','C. Hoa không đều mẫu 3, bầu dưới','D. Hoa mẫu 5, nhị 10 tự do, quả đậu'],
+ ans:1,
+ explain:'Apocynaceae: hoa đều mẫu 5, tràng hợp (hình phễu/chuông/bánh xe), xoắn trong nụ. Nhị 5 dính vào tràng và đầu nhụy tạo PHỨC HỢP NHỊ-NHỤY (gynostegium). Thường có mũ nhụy (stylar head). Mủ trắng. Đại diện thuốc: Trúc đào (Nerium), Dừa cạn (Catharanthus roseus – vincristine), Ba gạc (Rauvolfia – reserpine).'},
+
+{id:43,sec:'TV6',level:'hard',topic:'Họ Trúc Đào – Apocynaceae',
+ text:'Hoạt chất vinblastine và vincristine chiết từ cây Dừa cạn (Catharanthus roseus) có tác dụng:',
+ opts:['A. Hạ huyết áp bằng cơ chế ức chế ACE','B. Kháng ung thư bằng cách ức chế hình thành thoi phân bào (spindle formation)','C. Kháng sinh phổ rộng','D. Chống đông máu'],
+ ans:1,
+ explain:'Vincristine, Vinblastine (alkaloid vinca): gắn vào tubulin → ngăn polymer hóa → không hình thành thoi phân bào → tế bào ung thư không phân chia được (dừng ở phase M). Vinblastine: điều trị u lympho Hodgkin. Vincristine: điều trị bạch cầu cấp dòng lympho (ALL). Đây là hóa trị liệu thực vật quan trọng.'},
+
+// Phân lớp Hoàng Liên
+{id:44,sec:'TV6',level:'easy',topic:'Họ Bạch Hoa – Capparaceae',
+ text:'Họ Bạch Hoa (Capparaceae) gần gũi với họ Cải (Brassicaceae), nhận biết qua:',
+ opts:['A. Nhị 6 tứ cường giống Brassicaceae','B. Nhị nhiều (>6), tự do, dài, thường vươn ra ngoài tràng hoa, cuống nhụy dài','C. Không có nhị','D. Nhị 3, dính thành bó'],
+ ans:1,
+ explain:'Capparaceae: hoa có NHỊ NHIỀU (>6), dài, thường vươn ra khỏi tràng (exserted stamens), cuống nhụy dài (gynophore) đẩy bầu nhụy lên cao. Khác Brassicaceae có nhị 6 tứ cường. Đại diện: Màn màn hoa vàng, Bạch hoa xà thiệt thảo (Capparis).'},
+
+{id:45,sec:'TV6',level:'medium',topic:'Họ Hoa Tím – Violaceae',
+ text:'Đặc điểm nhận biết họ Hoa Tím (Violaceae):',
+ opts:['A. Hoa đều, mẫu 5, nhị dính thành ống','B. Hoa không đều mẫu 5, cánh dưới có cựa (spur) chứa mật hoa, nhị 5 bao quanh nhụy','C. Hoa đều mẫu 3, bao hoa không phân biệt','D. Hoa mẫu 4, đài 2 sớm rụng'],
+ ans:1,
+ explain:'Violaceae (Hoa Tím): hoa không đều (zygomorphic), mẫu 5. Cánh dưới (cánh thứ 5) to nhất, có CỰA (spur) chứa mật hoa. Nhị 5 bao quanh nhụy, 2 nhị dưới có phần phụ tuyến mật. Đính noãn bên (parietal). Đại diện: Hoa tím (Viola), Cẩm tú mai.'},
+
+// Phân lớp Hoa Hồng
+{id:46,sec:'TV6',level:'easy',topic:'Họ Sim – Myrtaceae',
+ text:'Đặc điểm nhận diện nhanh họ Sim (Myrtaceae):',
+ opts:['A. Lá đối mọc đầu cành, gân lá song song với gân chính, túi tinh dầu trong mờ khi soi sáng','B. Lá cách, gân lá mạng lưới, không có tinh dầu','C. Lá kim, thân leo','D. Lá đơn, hoa mẫu 3, quả hạch'],
+ ans:0,
+ explain:'Myrtaceae: lá ĐỐI (đặc trưng), gân phụ gần song song với gân chính chạy vào trong trước khi vòng cung ra mép lá, TÚI TINH DẦU khi soi ngược ánh sáng. Hoa nhiều nhị nổi bật. Đại diện thuốc: Sim (Rhodomyrtus), Ổi (Psidium guajava), Đinh hương (Syzygium aromaticum), Bạch đàn (Eucalyptus).'},
+
+{id:47,sec:'TV6',level:'medium',topic:'Họ Xoài – Anacardiaceae',
+ text:'Điều (Anacardium occidentale) thuộc họ gì? Đặc điểm nhận biết họ này:',
+ opts:['A. Họ Cam (Rutaceae) – túi tinh dầu, hoa mẫu 5','B. Họ Xoài (Anacardiaceae) – nhựa mủ gây dị ứng, hoa nhỏ mẫu 5, quả hạch','C. Họ Đậu (Fabaceae) – hoa cờ chèo thuyền','D. Họ Cà phê (Rubiaceae) – lá đối, lá kèm giữa'],
+ ans:1,
+ explain:'Anacardiaceae (Đào lộn hột/Xoài): nhựa mủ gây dị ứng da (urushiol – chất dị ứng trong Sơn ta), hoa nhỏ mẫu 5, thường đơn tính. Quả hạch. Đại diện: Xoài (Mangifera indica), Điều (Anacardium), Sơn ta (Toxicodendron), Trám (Canarium).'},
+
+{id:48,sec:'TV6',level:'medium',topic:'Họ Bạc Hà – Lamiaceae',
+ text:'Cây Ích Mẫu (Leonurus japonicus – Lamiaceae) bộ phận làm thuốc và tác dụng:',
+ opts:['A. Rễ – tăng cường miễn dịch','B. Toàn cây trên mặt đất (herba) – chứa alkaloid leonurine, stachydrine; lợi tiểu, điều hòa kinh nguyệt, co bóp tử cung','C. Hạt – dầu béo, bổ dưỡng','D. Vỏ rễ – kháng khuẩn'],
+ ans:1,
+ explain:'Ích mẫu (Leonurus japonicus – Lamiaceae): toàn thảo (herba Leonuri). Chứa: alkaloid leonurine (kích thích tử cung), stachydrine (isobutyrobetaine), flavonoid, terpenoid. Tác dụng: hoạt huyết điều kinh, lợi tiểu, giảm đau bụng kinh, điều trị hậu sản.'},
+
+{id:49,sec:'TV6',level:'hard',topic:'Họ Cà – Solanaceae',
+ text:'Cây Cà độc dược (Datura metel) và Belladonna (Atropa belladonna) – cùng họ Solanaceae – chứa alkaloid:',
+ opts:['A. Cafein và theophyllin – kích thích thần kinh','B. Hyoscyamin, scopolamin (atropin) – kháng muscarinic, giãn đồng tử, liệt phó giao cảm','C. Morphin và codein – giảm đau','D. Quinin – điều trị sốt rét'],
+ ans:1,
+ explain:'Solanaceae độc: Datura (cà độc dược), Atropa belladonna, Hyoscyamus niger – chứa TROPAN ALKALOID: hyoscyamin (= L-atropin), scopolamin (hyoscin). Cơ chế: đối kháng receptor muscarinic (kháng acetylcholine) → giãn đồng tử, tim nhanh, khô miệng, liệt ruột. Atropin dùng trong nhãn khoa, gây mê, ngộ độc phospho hữu cơ.'},
+
+// Phân lớp Cúc
+{id:50,sec:'TV6',level:'medium',topic:'Họ Cúc – Asteraceae',
+ text:'Quả của họ Cúc (Asteraceae) là loại quả:',
+ opts:['A. Quả đậu','B. Quả bế có mào lông (cypsela) – từ bầu dưới 1 hạt','C. Quả mọng','D. Quả nang'],
+ ans:1,
+ explain:'Asteraceae: quả BẾ đặc biệt gọi là CYPSELA (= achene từ bầu dưới). Hạt bám chặt vào vỏ quả. Đặc trưng: đài biến thành PHAO (pappus) – lông, vảy, gai → giúp phát tán theo gió. Ví dụ: bồ công anh (Taraxacum) có phao lông trắng.'},
+
+{id:51,sec:'TV6',level:'hard',topic:'Họ Cúc – Asteraceae',
+ text:'Cây Thanh hao hoa vàng (Artemisia annua) – bộ phận dùng, hoạt chất và cơ chế:',
+ opts:['A. Rễ – quercetin, chống viêm','B. Lá và bộ phận trên mặt đất – artemisinin (sesquiterpen lactone, vòng endoperoxide), chống sốt rét P. falciparum','C. Hoa – tinh dầu arteannuinum, kháng khuẩn','D. Hạt – dầu béo, hạ mỡ máu'],
+ ans:1,
+ explain:'Artemisia annua (Cúc họa mi/Thanh hao): hoạt chất ARTEMISININ (artemisin) – sesquiterpen lactone với vòng endoperoxide (-O-O-). Cơ chế: vòng endoperoxide tương tác với sắt của heme trong ký sinh trùng → tạo gốc tự do → phá hủy màng tế bào P. falciparum. Tu Youyou được Nobel Y học 2015 vì phát hiện này.'},
+
+// Lớp Hành
+{id:52,sec:'TV6',level:'easy',topic:'Họ Ráy – Araceae',
+ text:'Vì sao khi ăn dọc mùng (Colocasia) hay Bán hạ (Typhonium) sống bị ngứa rát miệng?',
+ opts:['A. Do tinh bột thô gây kích ứng','B. Do tinh thể calci oxalat hình kim (raphides) bắn ra khi cắn → đâm vào niêm mạc','C. Do alkaloid độc gây tê cứng','D. Do acid oxalic hòa tan gây bỏng'],
+ ans:1,
+ explain:'Araceae: tế bào idioblast chứa tinh thể calci oxalat HÌNH KIM (raphides) trong túi đặc biệt. Khi bị cắn, áp lực đẩy kim ra → đâm vào niêm mạc miệng → đau, ngứa rát. Đun chín phân hủy raphides hoặc calci oxalat → hết ngứa. Bán hạ cần chế biến để giảm độc.'},
+
+{id:53,sec:'TV6',level:'medium',topic:'Họ Gừng – Zingiberaceae',
+ text:'Sa nhân (Amomum villosum/xanthioides) thuộc họ gì? Bộ phận dùng và công dụng:',
+ opts:['A. Họ Hành (Liliaceae) – hành củ, gia vị','B. Họ Gừng (Zingiberaceae) – quả (hạt) chứa tinh dầu; kiện vị, chữa tiêu hóa, an thai','C. Họ Cúc (Asteraceae) – hoa đầu, kháng viêm','D. Họ Cà phê (Rubiaceae) – hạt, chứa cafein'],
+ ans:1,
+ explain:'Sa nhân (Amomum): Zingiberaceae. Bộ phận: QUẢ (toàn quả và hạt). Chứa tinh dầu (borneol, camphene, limonene). Tác dụng: kiện tỳ hóa thấp, hành khí khai vị, an thai. Dùng trong y học cổ truyền: đau bụng, tiêu hóa kém, nôn mửa khi mang thai.'},
+
+{id:54,sec:'TV6',level:'medium',topic:'Họ Lan – Orchidaceae',
+ text:'Hạt Lan (Orchidaceae) rất nhỏ và nhẹ, đặc điểm nổi bật:',
+ opts:['A. Hạt chứa nội nhũ giàu tinh bột','B. Hạt không có nội nhũ (không có chất dự trữ), cần nấm cộng sinh (mycorrhiza) để nảy mầm','C. Hạt có cánh để phát tán theo gió','D. Hạt có màng nhớt bám vào động vật'],
+ ans:1,
+ explain:'Orchidaceae: hạt CỰC NHỎ, nhẹ như bụi (số hạt có thể hàng triệu/quả). Hạt KHÔNG có nội nhũ (không có chất dự trữ). Để nảy mầm cần NẤM CỘNG SINH (orchid mycorrhiza) cung cấp dinh dưỡng ban đầu. Trong nuôi cấy in vitro: dùng môi trường dinh dưỡng tổng hợp thay nấm.'},
+
+{id:55,sec:'TV6',level:'hard',topic:'Họ Hành – Liliaceae',
+ text:'Tỏi (Allium sativum – Liliaceae/Amaryllidaceae) – hoạt chất kháng khuẩn chính là:',
+ opts:['A. Quercetin – flavonoid','B. Allicin (diallyl thiosulfinate) – tạo ra từ alliin qua enzyme alliinase khi tỏi bị giã/băm','C. Ajoene – lectin','D. Saponin steroidal'],
+ ans:1,
+ explain:'Tỏi: Khi nguyên củ → alliin (S-allyl-L-cysteine sulfoxide) không mùi. Khi băm/giã → tế bào vỡ → enzyme ALLIINASE tiếp xúc alliin → tạo ALLICIN (mùi hắc, kháng khuẩn mạnh). Allicin không bền → phân hủy thành ajoene, disulfide. Đun chín mất allicin. Tác dụng: kháng khuẩn, kháng nấm, hạ huyết áp.'},
+
+{id:56,sec:'TV6',level:'medium',topic:'Họ Củ Nâu – Dioscoreaceae',
+ text:'Đặc điểm hình thái phân biệt họ Củ nâu (Dioscoreaceae):',
+ opts:['A. Cây thảo đứng, lá kép, hoa mẫu 5, quả đậu','B. Dây leo thân gỗ/thảo, lá đơn cách hình tim-mũi mác, gân lá cung, hoa đơn tính nhỏ mẫu 3, quả nang 3 cánh','C. Cây thảo nhỏ, lá đối, hoa mẫu 4','D. Cây gỗ, lá kép lông chim, hoa mẫu 5'],
+ ans:1,
+ explain:'Dioscoreaceae (Củ nâu): Dây LEO, lá đơn hình tim-mũi mác, gân lá CUNG (3-7 gân từ gốc), hoa đơn tính nhỏ mẫu 3, bầu dưới 3 ô. Quả nang 3 cánh. Thân rễ/củ phình to dưới đất. Đại diện: Củ nâu (Dioscorea cirrhosa), Hoài sơn (D. persimilis), Mài (D. alata).'},
+
+{id:57,sec:'TV6',level:'easy',topic:'Họ Lúa – Poaceae',
+ text:'Tại sao thân lúa (Oryza sativa) khi già rất cứng và sắc bén?',
+ opts:['A. Do vách tế bào hóa gỗ (lignin)','B. Do tích lũy silica (SiO₂) trong tế bào biểu bì và tế bào mô cứng','C. Do vách cellulose dày','D. Do tế bào chết và xẹp lại'],
+ ans:1,
+ explain:'Poaceae (họ Lúa/Hòa thảo): biểu bì thân, lá tích lũy SILIC (SiO₂) → hóa khoáng. Tạo cấu trúc cứng, sắc như lưỡi dao ở mép lá. Giúp cây chống sâu bọ và bệnh. Lúa hấp thu silicate từ đất qua rễ, vận chuyển và tích lũy ở thành tế bào biểu bì.'},
+
+{id:58,sec:'TV6',level:'medium',topic:'Họ Cau – Arecaceae',
+ text:'Dừa (Cocos nucifera) – quả dừa là loại quả gì? Cấu tạo các lớp vỏ quả:',
+ opts:['A. Quả mọng – toàn bộ vỏ nạc','B. Quả hạch – ngoại quả bì là vỏ ngoài xanh; trung quả bì là xơ dừa; nội quả bì là gáo cứng (lignified)','C. Quả bế – vỏ khô, không nứt','D. Quả nang – nứt 3 mảnh'],
+ ans:1,
+ explain:'Dừa: QUẢ HẠCH (drupe). Ngoại quả bì (exocarp): vỏ ngoài nhẵn xanh/vàng. Trung quả bì (mesocarp): lớp XƠ DỪA dày (coir), sợi cứng. Nội quả bì (endocarp): GÁO DỪA cứng (hóa gỗ). Bên trong: nội nhũ lỏng (nước dừa) và nội nhũ rắn (cơm dừa = albumen). Hạt: 1 hạt.'},
+
+{id:59,sec:'TV6',level:'hard',topic:'Họ Gừng – Zingiberaceae',
+ text:'Cardamom (Amomum cardamomum/Elettaria cardamomum) – thành phần tinh dầu chính và ứng dụng:',
+ opts:['A. Eugenol – sát khuẩn răng miệng','B. 1,8-cineole (eucalyptol) và α-terpinyl acetate – hương liệu, kiện vị, kháng khuẩn đường tiêu hóa','C. Menthol – giải nhiệt, giảm đau','D. Camphor – xoa bóp cơ'],
+ ans:1,
+ explain:'Bạch đậu khấu/Thảo quả (Elettaria/Amomum): tinh dầu chứa 1,8-CINEOLE (eucalyptol, ~35-45%), α-terpinyl acetate, linalool, limonene. Tác dụng: carminative (giảm đầy hơi), kháng khuẩn đường ruột, tăng tiết mật, hương liệu thực phẩm (cà phê cardamom). Bộ phận dùng: quả/hạt.'},
+
+{id:60,sec:'TV6',level:'medium',topic:'Họ Mã Đề – Plantaginaceae',
+ text:'Cây Mã đề (Plantago major) thuộc họ Plantaginaceae – đặc điểm nhận biết:',
+ opts:['A. Cây leo, lá đối, hoa mẫu 5, quả mọng','B. Cây thảo không thân rõ, lá mọc thành hoa thị từ gốc, gân cung song song, cụm hoa bông dài, hoa nhỏ mẫu 4','C. Cây gỗ, lá kép, hoa mẫu 5','D. Cây thảo, lá đối, hoa mẫu 3'],
+ ans:1,
+ explain:'Plantaginaceae (Mã đề): thảo thấp, lá mọc hoa thị từ gốc, gân lá CUNG (3-5 gân), cụm hoa BÔNG dài thẳng đứng trên cuống dài, hoa nhỏ mẫu 4, thụ phấn gió. Đại diện: Mã đề (Plantago major, P. asiatica). Hạt và lá: lợi tiểu, long đờm, chữa tiêu chảy.'},
+
+{id:61,sec:'TV6',level:'hard',topic:'Họ Long Đởm – Gentianaceae',
+ text:'Đặc điểm phân biệt họ Long Đởm (Gentianaceae):',
+ opts:['A. Dây leo có mủ trắng, hoa mẫu 5 không đều','B. Cây thảo, lá đối không có lá kèm, tràng hợp vặn xoắn trong nụ, nội mộc (phloem bên trong gỗ), đắng','C. Cây gỗ, lá kép, hoa mẫu 4, quả đậu','D. Cây thảo, lá cách, hoa mẫu 3, bầu dưới'],
+ ans:1,
+ explain:'Gentianaceae: cây thảo, lá đối không có lá kèm, tràng hợp XOắN (contorted) trong nụ, VỊ ĐẮng (do iridoid glycoside: gentiopicrin, amarogentin). Đặc điểm giải phẫu: nội mộc (internal phloem bên trong vòng gỗ). Đại diện: Long đởm (Gentiana), Thổ hoàng liên (Swertia).'},
+
+{id:62,sec:'TV6',level:'medium',topic:'Họ Thông Thiên – Apocynaceae',
+ text:'Cây Ba gạc (Rauvolfia serpentina/verticillata) – họ Apocynaceae – hoạt chất và ứng dụng:',
+ opts:['A. Quinin – chống sốt rét','B. Reserpine – alcaloid indole, hạ huyết áp bằng cơ chế làm cạn catecholamine trong hạt thần kinh','C. Digitalin – trợ tim','D. Pilocarpine – điều trị glaucoma'],
+ ans:1,
+ explain:'Rauvolfia (Ba gạc): rễ chứa RESERPINE và nhiều alkaloid indol (ajmalicine, serpentine). Reserpine: ức chế VMAT2 (vesicular monoamine transporter) → cạn catecholamine (dopamine, norepinephrine) trong hạt dự trữ → giảm dẫn truyền giao cảm → HẠ HUYẾT ÁP, an thần. Đây là thuốc hạ áp đầu tiên chiết từ cây.'},
+
+{id:63,sec:'TV6',level:'easy',topic:'Họ Dứa – Bromeliaceae',
+ text:'Dứa (Ananas comosus – Bromeliaceae) – quả Dứa là loại quả:',
+ opts:['A. Quả mọng đơn','B. Quả kép giả từ cụm hoa (multiple fruit), gồm trục cụm hoa, lá bắc và bao hoa các hoa con hợp lại','C. Quả đậu nhiều hạt','D. Quả hạch'],
+ ans:1,
+ explain:'Dứa (Ananas): QUẢ KÉP GIẢ (sorosis) – từ cả cụm hoa: trục cụm hoa + lá bắc + bao hoa + thịt quả các hoa đều dính lại. Mắt dứa là mỗi hoa riêng lẻ trên bề mặt. Enzyme bromelain (protease) trong dứa: làm mềm thịt, kháng viêm. Họ Bromeliaceae – một lá mầm, lớp Hành.'},
+
+{id:64,sec:'TV6',level:'medium',topic:'Họ Cỏ Roi Ngựa – Verbenaceae',
+ text:'Cây Cỏ roi ngựa (Verbena officinalis) và Cây Đại bi (Blumea balsamifera – Asteraceae) khác nhau cơ bản:',
+ opts:['A. Cả hai đều họ Asteraceae','B. Cỏ roi ngựa – Verbenaceae: lá đối răng cưa, hoa môi nhỏ màu tím, thân 4 cạnh; Đại bi – Asteraceae: lá cách, đầu hoa vàng','C. Cả hai đều họ Lamiaceae','D. Không có sự khác biệt'],
+ ans:1,
+ explain:'Verbenaceae (Cỏ roi ngựa): thân 4 cạnh (giống Lamiaceae), LÁ ĐỐI, hoa môi nhỏ, đài hợp. Khác Lamiaceae: noãn 4 nhưng bầu không phân thùy sâu, quả hạch 4 hạt (không phải 4 quả bế). Đại diện: Cỏ roi ngựa (Verbena), Cây Ngọc nữ biển (Clerodendrum). Đại bi là Asteraceae – đầu hoa.'},
+
+{id:65,sec:'TV6',level:'hard',topic:'Họ Cà Phê – Rubiaceae',
+ text:'Hoạt chất ipecacuanha (emetine và cephaeline) chiết từ rễ cây gì và tác dụng:',
+ opts:['A. Cây Ba kích (Morinda officinalis – Rubiaceae) – bổ thận tráng dương','B. Cây Ipecac (Carapichea ipecacuanha – Rubiaceae) – gây nôn (emetic), trị amip','C. Cây Cà phê (Coffea arabica – Rubiaceae) – kích thích','D. Cây Dành dành (Gardenia jasminoides – Rubiaceae) – hạ nhiệt'],
+ ans:1,
+ explain:'Carapichea ipecacuanha (Ipecac/Ipecacuanha): rễ chứa alkaloid isoquinoline: EMETINE và CEPHAELINE. Tác dụng: (1) Gây nôn (kích thích niêm mạc dạ dày và TKTW) – cấp cứu ngộ độc; (2) Kháng amip (Entamoeba histolytica) – điều trị amip ruột. Emetine hiện ít dùng do độc tim.'},
+
+// ===== TV7: CÂU HỎI TỔNG HỢP – 10 CÂU (5 cây x 2) =====
+// Cây 1: BA KÍCH
+{id:66,sec:'TV7',level:'medium',topic:'Tổng hợp',
+ text:'Ba kích (Morinda officinalis) thuộc họ nào? Đặc điểm nhận biết họ này:',
+ opts:['A. Họ Nhân sâm (Araliaceae) – lá kép, cụm hoa tán','B. Họ Cà phê (Rubiaceae) – lá đối, lá kèm giữa (interpetiolar), hoa mẫu 5, bầu dưới','C. Họ Hoa môi (Lamiaceae) – thân vuông, lá đối','D. Họ Long đởm (Gentianaceae) – thảo, vị đắng'],
+ ans:1,
+ explain:'Ba kích (Morinda officinalis) – Rubiaceae. Nhận biết: Lá ĐỐI, lá kèm nằm giữa hai lá (interpetiolar), hoa trắng nhỏ mẫu 5, bầu dưới, quả thịt đỏ. Bộ phận dùng: Rễ (thịt rễ, bỏ lõi gỗ) chứa anthraquinone (morindone), iridoid glycoside, polysaccharide. Tác dụng: bổ thận dương, mạnh gân cốt.'},
+
+{id:67,sec:'TV7',level:'hard',topic:'Tổng hợp',
+ text:'Sự khác nhau về bộ phận dùng và hoạt chất giữa Ba kích (Morinda officinalis) và Cà phê (Coffea arabica) – cùng họ Rubiaceae:',
+ opts:['A. Ba kích – hạt, cafein; Cà phê – rễ, iridoid','B. Ba kích – rễ (anthraquinone, iridoid glycoside, bổ thận); Cà phê – hạt (cafein, acid chlorogenic, kích thích TK)','C. Cả hai đều dùng hạt','D. Cả hai đều chứa cafein'],
+ ans:1,
+ explain:'Rubiaceae đa dạng về bộ phận dùng: Ba kích (Morinda) – RỄ: morindone (anthraquinone), asperuloside (iridoid), bổ thận cường dương. Cà phê (Coffea) – HẠT: cafein (methylxanthine), acid chlorogenic, kích thích TK, hạ đường huyết nhẹ. Cùng họ nhưng hoàn toàn khác công dụng.'},
+
+// Cây 2: THIÊN MÔN ĐÔNG
+{id:68,sec:'TV7',level:'easy',topic:'Tổng hợp',
+ text:'Thiên môn đông (Asparagus cochinchinensis) thuộc họ nào và bộ phận làm thuốc?',
+ opts:['A. Họ Cúc (Asteraceae) – hoa đầu','B. Họ Hành (Liliaceae/Asparagaceae) – rễ củ phình to (Radix Asparagi), chứa saponin steroidal, asparagine','C. Họ Gừng (Zingiberaceae) – thân rễ','D. Họ Cà phê (Rubiaceae) – rễ'],
+ ans:1,
+ explain:'Thiên môn đông (Asparagus cochinchinensis) – Asparagaceae (trước: Liliaceae s.l.). Thân leo, lá thật biến thành vảy, cành dẹt giống lá (cladode/phylloclade). Bộ phận: RỄ CỦ phình to, bỏ lõi. Chứa saponin steroidal (asparagoside), asparagine, polysaccharide. Tác dụng: dưỡng âm, trừ nhiệt, nhuận phế, nhuận tràng.'},
+
+{id:69,sec:'TV7',level:'medium',topic:'Tổng hợp',
+ text:'Cành biến dạng (phylloclade/cladode) ở Thiên môn đông (Asparagus) có vai trò:',
+ opts:['A. Tạo tua cuốn leo','B. Thay thế chức năng quang hợp của lá thật (lá thật biến thành vảy không quang hợp được)','C. Hấp thu nước và khoáng','D. Tích lũy chất dự trữ'],
+ ans:1,
+ explain:'Asparagus: lá thật (lá nguyên thủy) biến thành VẢY nhỏ không quang hợp. Cành dẹt (CLADODE/PHYLLOCLADE) màu xanh thực hiện QUANG HỢP thay lá. Đây là sự biến đổi thích nghi tránh thoát hơi nước quá mức trong điều kiện khô. Ví dụ tương tự: Xương rồng (Cactaceae) – thân dẹt quang hợp.'},
+
+// Cây 3: BÌNH VÔI
+{id:70,sec:'TV7',level:'medium',topic:'Tổng hợp',
+ text:'Bình vôi (Stephania rotunda) thuộc họ nào? Đặc điểm nhận biết họ:',
+ opts:['A. Họ Hoàng liên (Ranunculaceae) – hoa nhiều cánh xoắn ốc','B. Họ Tiết dê (Menispermaceae) – dây leo gỗ, lá hình khiên/tim, hoa mẫu 3 đơn tính, quả hạch hình móng ngựa','C. Họ Đậu (Fabaceae) – hoa cờ chèo thuyền','D. Họ Cà phê (Rubiaceae) – lá đối, lá kèm giữa'],
+ ans:1,
+ explain:'Bình vôi (Stephania rotunda) – Menispermaceae. Nhận biết: Dây LEO gỗ, lá đơn cách hình KHIÊN (cuống lá đính không ở mép mà vào bên trong phiến lá = lá khiên/peltate), hoa đơn tính nhỏ mẫu 3, quả hạch hình MÓNG NGỰA (endocarp). Bình vôi có thân rễ phồng to. Chứa alkaloid L-tetrahydropalmatine (rotundine) – an thần.'},
+
+{id:71,sec:'TV7',level:'hard',topic:'Tổng hợp',
+ text:'Hoạt chất L-tetrahydropalmatine (L-THP/rotundine) từ Bình vôi có cơ chế:',
+ opts:['A. Ức chế ACE – hạ huyết áp','B. Đối kháng receptor dopamine (D1, D2) và serotonin → an thần, giảm đau, giãn cơ trơn','C. Kháng histamine H1 – chống dị ứng','D. Ức chế cholinesterase – điều trị Alzheimer'],
+ ans:1,
+ explain:'L-THP (l-tetrahydropalmatine, rotundine): alkaloid isoquinoline. Cơ chế: ĐỐI KHÁNG DOPAMINE receptor D1 và D2, cũng ức chế receptor serotonin. Tác dụng: an thần, gây ngủ (CNS depression), giảm đau, giãn cơ trơn, chống loạn nhịp nhẹ. Dùng: mất ngủ, lo âu, đau do co thắt. Chiết xuất từ thân rễ Bình vôi.'},
+
+// Cây 4: HOÀNG KỲ
+{id:72,sec:'TV7',level:'medium',topic:'Tổng hợp',
+ text:'Hoàng kỳ (Astragalus membranaceus) thuộc họ gì? Nhận biết họ này:',
+ opts:['A. Họ Cà phê (Rubiaceae)','B. Họ Đậu (Fabaceae – Faboideae) – hoa cờ chèo thuyền, nhị 9+1, quả đậu','C. Họ Hoa Hồng (Rosaceae)','D. Họ Long đởm (Gentianaceae)'],
+ ans:1,
+ explain:'Hoàng kỳ (Astragalus membranaceus) – Fabaceae (Faboideae). Nhận biết: hoa CỜ-CHÈO-THUYỀN (papilionaceous), nhị hai bó (9+1), lá kép lông chim, quả đậu. Bộ phận: Rễ. Chứa polysaccharide (astragalan), saponin (astragaloside IV), flavonoid. Tác dụng: bổ khí, tăng cường miễn dịch, bảo vệ tim mạch.'},
+
+{id:73,sec:'TV7',level:'hard',topic:'Tổng hợp',
+ text:'Astragaloside IV từ Hoàng kỳ (Astragalus) có hoạt tính đáng chú ý nhất:',
+ opts:['A. Kháng khuẩn – ức chế vi khuẩn gram âm','B. Hoạt hóa telomerase → kéo dài telomere → chống lão hóa tế bào (chống ung thư bàn luận)','C. Ức chế tổng hợp cholesterol (statin-like)','D. Hạ đường huyết bằng cơ chế insulin-mimetic'],
+ ans:1,
+ explain:'Astragaloside IV (cycloastragenol glycoside): HOẠT HÓA TELOMERASE – enzyme kéo dài telomere của nhiễm sắc thể, ngăn rút ngắn telomere (dấu hiệu lão hóa). Nghiên cứu chứng minh tăng độ dài telomere trong tế bào miễn dịch. Cycloastragenol (aglycone) được thương mại hóa làm thực phẩm chức năng chống lão hóa. Đây là lĩnh vực nghiên cứu hot hiện nay.'},
+
+// Cây 5: BẠCH THƯỢC
+{id:74,sec:'TV7',level:'medium',topic:'Tổng hợp',
+ text:'Bạch thược (Paeonia lactiflora) thuộc họ nào? Đặc điểm nhận biết:',
+ opts:['A. Họ Hoa hồng (Rosaceae) – lá kép, hoa mẫu 5, nhụy 1-nhiều lá noãn','B. Họ Mẫu đơn (Paeoniaceae) – cây thảo/gỗ nhỏ, lá kép 2 lần lông chim, hoa lớn nhiều cánh, nhị nhiều, lá noãn 2-5 rời','C. Họ Hoàng liên (Ranunculaceae) – hoa nhiều cánh xoắn ốc','D. Họ Mộc lan (Magnoliaceae) – lá kèm vòng'],
+ ans:1,
+ explain:'Paeoniaceae (Mẫu đơn): cây thảo lâu năm hoặc gỗ nhỏ. Lá kép 2-3 lần lông chim, lá chét nguyên hoặc chẻ thùy. Hoa lớn (5-10 cm), nhiều cánh, nhị nhiều. Lá noãn 2-5 rời, bầu trên → quả đại. Phân biệt Rosaceae: Rosaceae có lá kèm, đế hoa lõm (hypanthium), nhụy thường 1.'},
+
+{id:75,sec:'TV7',level:'hard',topic:'Tổng hợp',
+ text:'Bộ phận làm thuốc của Bạch thược (Paeonia lactiflora) và hoạt chất đặc trưng:',
+ opts:['A. Hoa – anthocyanin, làm đẹp da','B. Rễ củ (Radix Paeoniae Alba) – paeoniflorin (monoterpene glycoside), paeonol; giảm đau, chống co thắt, chống viêm, dưỡng huyết','C. Lá – tinh dầu thơm, kháng khuẩn','D. Hạt – dầu béo, hạ lipid máu'],
+ ans:1,
+ explain:'Bạch thược (rễ củ đã bóc vỏ): hoạt chất chính PAEONIFLORIN (monoterpene glucoside, pinane skeleton), paeonol (phenol), albiflorin. Tác dụng: giảm đau (ức chế PGE₂), chống co thắt cơ trơn (dạ dày, tử cung), chống viêm, dưỡng huyết điều kinh, bảo vệ gan. Dùng trong y học cổ truyền: đau bụng kinh, đau cơ, hội chứng ruột kích thích.'},
+
+]; // end questions
+
+// ======================== STATE ========================
+const state = {
+  answers: {}, checked: {}, flagged: new Set(),
+  correct: 0, wrong: 0, filterSec: 'all',
+  timerSeconds: 60 * 60, timerInterval: null, started: false
+};
+
+// ======================== TIMER ========================
+function startTimer() {
+  if (state.timerInterval) return;
+  state.timerInterval = setInterval(() => {
+    state.timerSeconds--;
+    updateTimerDisplay();
+    if (state.timerSeconds <= 0) {
+      clearInterval(state.timerInterval); state.timerInterval = null;
+      setTimeout(() => { alert('⏰ Hết giờ! 60 phút đã kết thúc.'); showSummary(); }, 100);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timerSeconds / 60), s = state.timerSeconds % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  el.className = 'timer-display';
+  if (state.timerSeconds <= 300) el.classList.add('danger');
+  else if (state.timerSeconds <= 600) el.classList.add('warning');
+}
+
+// ======================== RENDER ========================
+const SEC_LABELS = {
+  TV1:{ icon:'🔬', label:'TV1 · Tế Bào & Mô', q:8 },
+  TV2:{ icon:'🌱', label:'TV2 · Rễ – Thân – Lá', q:10 },
+  TV3:{ icon:'🌸', label:'TV3 · Hoa – Quả – Hạt', q:10 },
+  TV4:{ icon:'🍄', label:'TV4 · Nấm', q:5 },
+  TV5:{ icon:'🌿', label:'TV5 · Rêu Quyết Thông', q:4 },
+  TV6:{ icon:'📚', label:'TV6 · Phân Loại Ngọc Lan', q:28 },
+  TV7:{ icon:'🌳', label:'TV7 · Câu Hỏi Tổng Hợp Cây Cụ Thể', q:10 }
+};
+
+function renderAll() {
+  const container = document.getElementById('quiz-container');
+  const filtered = questions.filter(q => state.filterSec==='all' || q.sec===state.filterSec);
+  let curSec = null, html = '';
+  filtered.forEach(q => {
+    if (q.sec !== curSec) {
+      curSec = q.sec;
+      const s = SEC_LABELS[curSec];
+      html += `<div class="sec-heading"><span class="sec-icon">${s.icon}</span><span class="sec-title">${s.label}</span><span class="sec-badge">${s.q} câu</span></div>`;
+    }
+    html += buildCardHTML(q);
+  });
+  container.innerHTML = html;
+  updateStats();
+}
+
+function buildCardHTML(q) {
+  const checked = state.checked[q.id];
+  const ans = state.answers[q.id];
+  const isFlagged = state.flagged.has(q.id);
+  const cardClass = checked===true ? 'q-card answered-correct' : checked===false ? 'q-card answered-wrong' : isFlagged ? 'q-card flagged' : 'q-card';
+  const lvlLabel = q.level==='easy'?'Nhận biết':q.level==='medium'?'Thông hiểu':'Vận dụng';
+
+  let optsHtml = '<div class="opts">';
+  ['A','B','C','D'].forEach((ltr,i) => {
+    let cls='opt';
+    if (checked!==undefined){ if(i===q.ans) cls+=' correct-ans'; else if(i===ans&&checked===false) cls+=' wrong-ans'; }
+    else if(ans===i) cls+=' selected';
+    const click = checked!==undefined ? '' : `onclick="selectOpt(${q.id},${i})"`;
+    optsHtml += `<div class="${cls}" ${click}><span class="opt-label">${ltr}</span><span>${q.opts[i].replace(/^[A-D]\.\s*/,'')}</span></div>`;
+  });
+  optsHtml += '</div>';
+
+  const explainHtml = checked!==undefined
+    ? `<div class="explanation shown"><strong>${checked?'✅ Đúng!':'❌ Sai!'}</strong> ${q.explain}</div>` : '';
+
+  const footer = checked!==undefined
+    ? `<div class="q-footer"><span style="font-size:18px">${checked?'✅':'❌'}</span></div>`
+    : `<div class="q-footer"><button class="check-btn" onclick="checkAnswer(${q.id})">✔ Kiểm tra</button><button class="flag-btn ${isFlagged?'flagged':''}" onclick="toggleFlag(${q.id})">${isFlagged?'🚩':'🏳'}</button></div>`;
+
+  return `<div class="${cardClass}" id="card-${q.id}">
+    <div class="q-header">
+      <div class="q-num">${q.id}</div>
+      <span style="font-size:13px;font-weight:600;color:var(--muted);flex:1">${q.topic}</span>
+      <div class="q-tags"><span class="tag topic">${q.sec}</span><span class="tag ${q.level}">${lvlLabel}</span></div>
+    </div>
+    <div class="q-body"><div class="q-text">${q.text}</div>${optsHtml}${explainHtml}</div>
+    ${footer}
+  </div>`;
+}
+
+// ======================== INTERACTIONS ========================
+function selectOpt(id, i) {
+  if (state.checked[id]!==undefined) return;
+  if (!state.started) { state.started=true; startTimer(); }
+  state.answers[id]=i;
+  const card = document.getElementById('card-'+id);
+  card.querySelectorAll('.opt').forEach((el,idx) => el.classList.toggle('selected', idx===i));
+}
+
+function checkAnswer(id) {
+  const q = questions.find(q=>q.id===id);
+  if (state.answers[id]===undefined) { alert('Vui lòng chọn đáp án trước!'); return; }
+  const ok = state.answers[id]===q.ans;
+  state.checked[id]=ok;
+  if(ok) state.correct++; else state.wrong++;
+  state.flagged.delete(id);
+  document.getElementById('card-'+id).outerHTML = buildCardHTML(q);
+  updateStats();
+}
+
+function toggleFlag(id) {
+  if(state.flagged.has(id)) state.flagged.delete(id); else state.flagged.add(id);
+  document.getElementById('card-'+id).outerHTML = buildCardHTML(questions.find(q=>q.id===id));
+}
+
+function updateStats() {
+  const done = Object.keys(state.checked).length;
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('correct-count').textContent = state.correct;
+  document.getElementById('wrong-count').textContent = state.wrong;
+  const mc = state.correct+state.wrong;
+  document.getElementById('score-pct').textContent = mc>0?Math.round(state.correct/mc*100)+'%':'—';
+  document.getElementById('progress-bar').style.width = Math.round(done/75*100)+'%';
+}
+
+function filterSection(sec) {
+  state.filterSec=sec;
+  document.querySelectorAll('.sflt').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAll();
+}
+
+function jumpToNext() {
+  for (let card of document.querySelectorAll('.q-card')) {
+    const id=parseInt(card.id.replace('card-',''));
+    if(state.checked[id]===undefined){ card.scrollIntoView({behavior:'smooth',block:'center'}); card.style.outline='2px solid var(--green-light)'; setTimeout(()=>card.style.outline='',1500); return; }
+  }
+  alert('🎉 Bạn đã làm hết tất cả câu hỏi!');
+}
+
+function showFlagged() {
+  if(state.flagged.size===0){ alert('Chưa có câu nào được đánh dấu.'); return; }
+  const card=document.getElementById('card-'+[...state.flagged][0]);
+  if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function resetExam() {
+  if(!confirm('Làm lại từ đầu? Toàn bộ câu trả lời sẽ bị xóa.')) return;
+  clearInterval(state.timerInterval); state.timerInterval=null;
+  state.timerSeconds=3600; state.started=false;
+  state.answers={}; state.checked={}; state.flagged.clear();
+  state.correct=0; state.wrong=0;
+  updateTimerDisplay(); renderAll();
+}
+
+function showReview() {
+  let grid='<div class="review-grid">';
+  questions.forEach(q=>{
+    const c=state.checked[q.id], f=state.flagged.has(q.id);
+    const cls=c===true?'review-cell done-correct':c===false?'review-cell done-wrong':f?'review-cell flagged-cell':'review-cell';
+    grid+=`<div class="${cls}" onclick="goToCard(${q.id});closeModal()">${q.id}</div>`;
+  });
+  grid+='</div>';
+  const done=Object.keys(state.checked).length;
+  document.getElementById('modal-content').innerHTML=`
+    <h2 style="font-size:16px;font-weight:800;color:var(--green-dark);margin-bottom:10px">📋 Bảng câu hỏi (${done}/75)</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;font-size:11px">
+      <span>⬜ Chưa làm</span><span style="color:#2dc653">✅ Đúng</span><span style="color:var(--red)">❌ Sai</span><span style="color:var(--gold-dark)">🚩 Đánh dấu</span>
+    </div>${grid}
+    <button class="modal-btn" onclick="closeModal()" style="margin-top:12px">Đóng</button>`;
+  document.getElementById('modal-overlay').classList.add('shown');
+}
+
+function goToCard(id) {
+  const card=document.getElementById('card-'+id);
+  if(!card){ state.filterSec='all'; renderAll(); setTimeout(()=>goToCard(id),100); return; }
+  card.scrollIntoView({behavior:'smooth',block:'center'});
+  card.style.outline='2px solid var(--green-light)';
+  setTimeout(()=>card.style.outline='',1500);
+}
+
+function showSummary() {
+  const mc=state.correct+state.wrong;
+  const pct=mc>0?Math.round(state.correct/mc*100):0;
+  const done=Object.keys(state.checked).length;
+  const elapsed=3600-state.timerSeconds;
+  const em=Math.floor(elapsed/60), es=elapsed%60;
+  let grade,color,icon;
+  if(pct>=90){grade='Xuất sắc';color='#2dc653';icon='🏆';}
+  else if(pct>=80){grade='Giỏi';color='#40916c';icon='🥇';}
+  else if(pct>=65){grade='Khá';color='#e9c46a';icon='🥈';}
+  else if(pct>=50){grade='Trung bình';color='#f4a261';icon='📚';}
+  else{grade='Cần cải thiện';color='#e63946';icon='💪';}
+  const secBreak=Object.entries(SEC_LABELS).map(([sec,info])=>{
+    const qs=questions.filter(q=>q.sec===sec&&state.checked[q.id]!==undefined);
+    const cor=qs.filter(q=>state.checked[q.id]===true).length;
+    const tot=questions.filter(q=>q.sec===sec).length;
+    const p=qs.length>0?Math.round(cor/qs.length*100):null;
+    const bc=p===null?'#ddd':p>=80?'#2dc653':p>=60?'#e9c46a':'#e63946';
+    return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+      <span style="font-size:11px;font-weight:700;min-width:90px;color:var(--green-dark)">${sec}</span>
+      <div style="flex:1;background:#eee;border-radius:4px;height:6px;overflow:hidden"><div style="width:${p??0}%;background:${bc};height:100%"></div></div>
+      <span style="font-size:11px;color:#555;min-width:40px;text-align:right">${cor}/${tot}</span></div>`;
+  }).join('');
+  document.getElementById('modal-content').innerHTML=`
+    <div style="font-size:48px">${icon}</div>
+    <h2 style="font-size:18px;font-weight:800;color:var(--green-dark);margin:8px 0 4px">Kết quả bài thi – Đề 2</h2>
+    <div style="font-size:36px;font-weight:900;color:var(--gold-dark);margin:6px 0">${pct}%</div>
+    <div style="display:inline-block;padding:4px 16px;border-radius:20px;font-size:12px;font-weight:700;background:${color}22;color:${color};border:1px solid ${color};margin-bottom:10px">${grade}</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:4px">Đúng: <strong>${state.correct}</strong> / Sai: <strong>${state.wrong}</strong> / Chưa làm: <strong>${75-done}</strong></p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:10px">⏱ Thời gian đã dùng: <strong>${String(em).padStart(2,'0')}:${String(es).padStart(2,'0')}</strong></p>
+    <div style="background:var(--bg);border-radius:10px;padding:12px;margin-bottom:12px;text-align:left">
+      <div style="font-size:11px;font-weight:800;color:var(--green-dark);text-transform:uppercase;margin-bottom:8px">Kết quả theo phần</div>${secBreak}
+    </div>
+    <button class="modal-btn" onclick="closeModal();jumpToNext()">▶ Tiếp tục làm câu còn lại</button>
+    <button class="modal-btn" onclick="closeModal()" style="margin-top:6px;background:#fff;color:var(--green-mid);border:2px solid var(--green-mid)">Ôn tập lại</button>
+    <button class="modal-btn" onclick="resetExam();closeModal()" style="margin-top:6px;background:#fff;color:var(--red);border:2px solid var(--red)">🔄 Làm lại từ đầu</button>`;
+  document.getElementById('modal-overlay').classList.add('shown');
+}
+
+function closeModal() { document.getElementById('modal-overlay').classList.remove('shown'); }
+
+document.addEventListener('DOMContentLoaded', () => { updateTimerDisplay(); renderAll(); });
+document.getElementById('modal-overlay').addEventListener('click', e => { if(e.target===document.getElementById('modal-overlay')) closeModal(); });
+</script>
+</body>
+</html>
